@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Universe — Auction, Franchise Management & Cricket Simulation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if (location.protocol === 'file:') {
+        var url = 'http://localhost:4000';
+        document.getElementById('root').innerHTML =
+          '<div style="font-family:sans-serif;max-width:520px;margin:60px auto;padding:24px;line-height:1.6;background:#fff;color:#111;border-radius:12px">' +
+          '<h2>Start the IPL Universe server first</h2>' +
+          '<p>This file cannot run on its own. Extract the whole zip, then double-click <b>START_IPL_UNIVERSE.bat</b> and keep that window open.</p>' +
+          '<p>Then open <a href="' + url + '">' + url + '</a>. This page will move there by itself once the server is running.</p></div>';
+        var timer = setInterval(function () {
+          fetch(url + '/api/health', { mode: 'no-cors' }).then(function () {
+            clearInterval(timer);
+            location.replace(url);
+          }).catch(function () {});
+        }, 1500);
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

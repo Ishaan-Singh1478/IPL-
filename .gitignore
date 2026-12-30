@@ -1,0 +1,6 @@
+node_modules/
+dist/
+CREDENTIALS.txt
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
